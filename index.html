@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohan &amp; Stuti — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Falling translucent heart petals background -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <!-- Heart burst confetti layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Toggle Button -->
+  <button
+    id="music-toggle"
+    class="music-btn"
+    type="button"
+    aria-label="Toggle background music"
+    title="Play / Pause Music"
+  >
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <span class="music-slash" aria-hidden="true"></span>
+  </button>
+
+  <!-- 1. Envelope Landing Screen -->
+  <div id="envelope-screen" class="envelope-screen" role="dialog" aria-label="Wedding Invitation Envelope">
+    <img src="assets/floral-spray.jpg" alt="" class="floral-img floral-top" aria-hidden="true" />
+
+    <div class="envelope-stage">
+      <button id="open-envelope-btn" class="envelope-wrapper" type="button" aria-label="Tap to open wedding invitation">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap-top"></div>
+        <div class="envelope-card">
+          <p class="env-kicker">YOU ARE INVITED TO SHARE<br />IN OUR JOY</p>
+          <h1 class="env-names">Rohan &amp; Stuti</h1>
+        </div>
+        <div class="envelope-pocket"></div>
+      </button>
+    </div>
+
+    <img src="assets/floral-spray.jpg" alt="" class="floral-img floral-bottom" aria-hidden="true" />
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="main-content" class="main-content is-hidden">
+    <!-- 2. Hero Section -->
+    <section class="hero-section" id="hero">
+      <img src="assets/floral-spray.jpg" alt="" class="hero-floral-img" aria-hidden="true" />
+      <div class="hero-inner reveal-on-scroll">
+        <p class="hero-kicker">THE WEDDING INVITATION OF</p>
+        <h1 class="hero-names">
+          <span>Rohan</span>
+          <span class="hero-amp">&amp;</span>
+          <span>Stuti</span>
+        </h1>
+        <p class="hero-venue">The Grand Palace, Udaipur</p>
+      </div>
+      <a href="#couple" class="scroll-indicator" aria-label="Scroll to couple introduction">
+        <span class="mouse-pill">
+          <span class="mouse-dot"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- 3. Groom & Bride Intro Section -->
+    <section class="section couple-section" id="couple">
+      <div class="container narrow">
+        <article class="person-card reveal-on-scroll">
+          <h2 class="serif-heading">Rohan</h2>
+          <p class="person-bio">
+            A visionary architect with a heart of gold, Rohan finds beauty in structure and soul in love.
+          </p>
+          <div class="portrait-frame">
+            <img src="assets/groom-portrait.jpg" alt="Portrait of Rohan" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="person-card reveal-on-scroll">
+          <h2 class="serif-heading">Stuti</h2>
+          <p class="person-bio">
+            A creative soul and fashion enthusiast, Stuti brings color and grace to every moment of life.
+          </p>
+          <div class="portrait-frame">
+            <img src="assets/bride-portrait.jpg" alt="Portrait of Stuti" loading="lazy" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Our Story Timeline Section -->
+    <section class="section story-section" id="story">
+      <div class="container narrow">
+        <article class="story-card reveal-on-scroll">
+          <div class="story-photo">
+            <img src="assets/couple-1.jpg" alt="Rohan and Stuti — The First Meeting" loading="lazy" />
+          </div>
+          <p class="story-year">2020</p>
+          <h3 class="story-title">The First Meeting</h3>
+          <p class="story-text">
+            It started with a simple 'hello' at a cozy cafe in Mumbai. A conversation that was supposed to last minutes turned into hours.
+          </p>
+        </article>
+
+        <article class="story-card reveal-on-scroll">
+          <div class="story-photo">
+            <img src="assets/couple-2.jpg" alt="Rohan and Stuti — The Proposal" loading="lazy" />
+          </div>
+          <p class="story-year">2023</p>
+          <h3 class="story-title">The Proposal</h3>
+          <p class="story-text">
+            Underneath a canopy of golden lights by the lake, a quiet promise became our forever milestone.
+          </p>
+        </article>
+
+        <article class="story-card reveal-on-scroll">
+          <div class="story-photo">
+            <img src="assets/couple-3.jpg" alt="Rohan and Stuti — The Big Day" loading="lazy" />
+          </div>
+          <p class="story-year">2026</p>
+          <h3 class="story-title">The Big Day</h3>
+          <p class="story-text">
+            Now we begin our forever. We can't wait to celebrate our love with all of you.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Save the Date & Scratch-to-Reveal Countdown -->
+    <section class="section save-date-section" id="save-the-date">
+      <div class="container narrow reveal-on-scroll">
+        <p class="script-kicker">Save the Date</p>
+        <h2 class="display-serif">The Beautiful<br />Beginning</h2>
+
+        <div class="scratch-box-wrapper">
+          <div class="countdown-card" id="countdown-card">
+            <p class="wedding-date-line">Saturday &bull; November 21, 2026</p>
+            <div class="countdown-grid">
+              <div class="count-circle">
+                <span class="count-num" id="cd-days">183</span>
+                <span class="count-label">DAYS</span>
+              </div>
+              <div class="count-circle">
+                <span class="count-num" id="cd-hours">14</span>
+                <span class="count-label">HOURS</span>
+              </div>
+              <div class="count-circle">
+                <span class="count-num" id="cd-mins">59</span>
+                <span class="count-label">MINUTES</span>
+              </div>
+              <div class="count-circle">
+                <span class="count-num" id="cd-secs">29</span>
+                <span class="count-label">SECONDS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Scratch-off Canvas -->
+          <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Scratch to reveal our special day"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Captured Memories Gallery -->
+    <section class="section gallery-section" id="memories">
+      <div class="container narrow reveal-on-scroll">
+        <p class="script-kicker">Moments</p>
+        <h2 class="serif-heading">Captured Memories</h2>
+        <div class="section-divider"></div>
+
+        <div class="gallery-stack">
+          <figure class="gallery-item" data-src="assets/couple-1.jpg">
+            <img src="assets/couple-1.jpg" alt="Rohan and Stuti in rose garden" loading="lazy" />
+          </figure>
+          <figure class="gallery-item" data-src="assets/couple-2.jpg">
+            <img src="assets/couple-2.jpg" alt="Rohan and Stuti on lakeside swing" loading="lazy" />
+          </figure>
+          <figure class="gallery-item" data-src="assets/couple-3.jpg">
+            <img src="assets/couple-3.jpg" alt="Rohan and Stuti walking in palace courtyard" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Wedding Events Itinerary Timeline -->
+    <section class="section events-section" id="events">
+      <div class="container narrow">
+        <div class="section-header reveal-on-scroll">
+          <p class="script-kicker">Celebrations</p>
+          <h2 class="serif-heading">Wedding Itinerary</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="itinerary-timeline">
+          <article class="event-card reveal-on-scroll">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="event-time">10:00 AM</p>
+            <h3 class="event-name">Ganesh Puja</h3>
+            <p class="event-desc">
+              A spiritual beginning to our journey together, seeking blessings for a harmonious life.
+            </p>
+            <a
+              class="btn-direction"
+              href="https://maps.google.com/?q=The+Grand+Palace+Udaipur+Rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GET DIRECTION
+            </a>
+          </article>
+
+          <article class="event-card reveal-on-scroll">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="event-time">12:30 PM</p>
+            <h3 class="event-name">Haldi Ceremony</h3>
+            <p class="event-desc">
+              A fun-filled ceremony with turmeric, music, and laughter with our loved ones.
+            </p>
+            <a
+              class="btn-direction"
+              href="https://maps.google.com/?q=The+Grand+Palace+Udaipur+Rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GET DIRECTION
+            </a>
+          </article>
+
+          <article class="event-card reveal-on-scroll">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="event-time">04:00 PM</p>
+            <h3 class="event-name">Wedding Ceremony</h3>
+            <p class="event-desc">
+              The main ceremony where we take our vows in the presence of Agni and our dearest family.
+            </p>
+            <a
+              class="btn-direction"
+              href="https://maps.google.com/?q=The+Grand+Palace+Udaipur+Rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GET DIRECTION
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Location — Where & When -->
+    <section class="section location-section" id="location">
+      <div class="container narrow reveal-on-scroll">
+        <p class="script-kicker">Location</p>
+        <h2 class="serif-heading">Where &amp; When</h2>
+        <div class="section-divider"></div>
+
+        <div class="location-card">
+          <div class="location-image">
+            <img src="assets/udaipur-palace.jpg" alt="The Grand Palace, Udaipur at sunset" loading="lazy" />
+          </div>
+          <div class="location-body">
+            <h3 class="venue-title">The Grand Palace, Udaipur</h3>
+            <p class="venue-address">Udaipur-Ahmedabad Highway, Udaipur, Rajasthan 313001</p>
+
+            <ul class="venue-meta">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Saturday, Nov 21, 2026</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>10:00 AM Onwards</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Rajasthan, India</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP Form & Guest Wishes -->
+    <section class="section rsvp-section" id="rsvp">
+      <div class="container narrow reveal-on-scroll">
+        <p class="script-kicker">RSVP</p>
+        <h2 class="serif-heading">Will You Attend?</h2>
+        <p class="rsvp-deadline">PLEASE RESPOND BY OCTOBER 20, 2026</p>
+        <div class="section-divider"></div>
+
+        <form id="rsvp-form" class="rsvp-card">
+          <div class="form-group">
+            <label for="guest-name">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              FULL NAME
+            </label>
+            <input id="guest-name" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-phone">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              PHONE NUMBER
+            </label>
+            <input id="guest-phone" name="phone" type="tel" placeholder="Enter phone number" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-count">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              NUMBER OF GUESTS
+            </label>
+            <select id="guest-count" name="guests">
+              <option value="1">1 Person (Just Me)</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5+">5+ Guests (Family)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-message">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              SPECIAL MESSAGE
+            </label>
+            <textarea
+              id="guest-message"
+              name="message"
+              rows="3"
+              placeholder="Share a wish or dietary requirement..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-confirm">CONFIRM ATTENDANCE</button>
+          <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Wishes Wall -->
+        <div class="wishes-wall" id="wishes-wall">
+          <div class="wishes-pointer" aria-hidden="true"></div>
+          <div id="wishes-list" class="wishes-list">
+            <p class="wishes-empty">Waiting for your first wish...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Crimson Rose Footer -->
+    <footer class="site-footer">
+      <div class="container narrow">
+        <h2 class="footer-names">Rohan &amp; Stuti</h2>
+        <p class="footer-quote">
+          &ldquo;We may not have it all together, but together we have it all.&rdquo;
+        </p>
+        <p class="footer-meta">NOVEMBER 21, 2026 &bull; UDAIPUR</p>
+        <p class="footer-credit">Crafted with &hearts; for our special day</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="Captured memory" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
